@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resilient job data pipeline · Brinda Shyama Sundar</title>
+  <meta name="description" content="An incremental crawler that keeps 177.5k live job listings in sync across Reed, LinkedIn and Indeed, without getting blocked.">
+  <meta property="og:title" content="Resilient job data pipeline · Brinda Shyama Sundar">
+  <meta property="og:description" content="An incremental crawler that keeps 177.5k live job listings in sync across Reed, LinkedIn and Indeed, without getting blocked.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / Resilient job data pipeline</p>
+    <p class="eyebrow">07 · Data engineering</p>
+    <h1>Resilient job data pipeline</h1>
+    <p class="lede">An incremental crawler that keeps 177.5k live job listings in sync across Reed, LinkedIn and Indeed, without getting blocked.</p>
+    <div class="head-row"><ul class="tags"><li>Python</li><li>curl_cffi</li><li>SQL</li><li>Docker</li></ul><a class="btn primary" href="https://github.com/Brinda-s/rotto-backend-task-brinda">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>177.5k</b><span>live jobs tracked across three boards</span></div><div><b>&lt;1%</b><span>of requests blocked on Reed and LinkedIn</span></div><div><b>$0.03</b><span>per 1,000 pages fetched</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot light">
+        <p class="shot-title">Live jobs by board <span>thousands · 5.8k linked across boards</span></p>
+        <div class="bars" style="--max:104">
+          <div class="row" data-step="1"><span>Reed</span><div class="track"><i style="--v:104"></i></div><em>104k</em></div>
+          <div class="row" data-step="2"><span>LinkedIn</span><div class="track"><i style="--v:66"></i></div><em>66k</em></div>
+          <div class="row" data-step="3"><span>Indeed</span><div class="track"><i style="--v:7"></i></div><em>7k</em></div>
+        </div>
+        <p class="shot-foot" data-step="4"><b>177.5k</b> live · <b>&lt;1%</b> blocked · <b>$0.03</b> per 1,000 pages</p>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Discover</span>
+            </button>
+            <div class="step-body"><h3>Get past search caps</h3><p>Each board caps results per search (10k on Reed, 1k on LinkedIn), so searches are <b>split by sector, job type, location and date</b> until every slice fits under the cap.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Fetch</span>
+            </button>
+            <div class="step-body"><h3>Look like a real browser</h3><p><b>curl_cffi</b> with Chrome TLS impersonation over rotating residential proxies, a new IP per retry and jittered backoff. An empty response counts as a block. Result: <b>under 1% blocked</b> on Reed and LinkedIn.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Track</span>
+            </button>
+            <div class="step-body"><h3>Know when a job really ends</h3><p>Jobs are inserted, updated by content hash, and <b>only marked removed on evidence</b> (a 404 or an expired flag). Every page commits, so an interrupted crawl keeps its work.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Dedupe & cost</span>
+            </button>
+            <div class="step-body"><h3>Clean data, cheaply</h3><p>Cross-board duplicates are matched on company, title, city and description, linking <b>5.8k jobs</b>. Using each board's lightest endpoint keeps it at <b>$0.03 per 1,000 pages</b>.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="shell.html"><span>← Previous</span><b>A Unix shell</b></a>
+    <a href="agents.html" class="next"><span>Next →</span><b>Multi-agent LLM evaluation</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

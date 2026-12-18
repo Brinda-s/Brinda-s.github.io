@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gpu-kernels · Brinda Shyama Sundar</title>
+  <meta name="description" content="Matrix multiply, softmax, LayerNorm and FlashAttention written from scratch in CUDA, optimized one bottleneck at a time.">
+  <meta property="og:title" content="gpu-kernels · Brinda Shyama Sundar">
+  <meta property="og:description" content="Matrix multiply, softmax, LayerNorm and FlashAttention written from scratch in CUDA, optimized one bottleneck at a time.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / gpu-kernels</p>
+    <p class="eyebrow">02 · GPU programming</p>
+    <h1>gpu-kernels</h1>
+    <p class="lede">Matrix multiply, softmax, LayerNorm and FlashAttention written from scratch in CUDA, optimized one bottleneck at a time.</p>
+    <div class="head-row"><ul class="tags"><li>CUDA</li><li>C++</li><li>Nsight Compute</li><li>PyTorch</li></ul><a class="btn primary" href="https://github.com/Brinda-s/gpu-kernels">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>94%</b><span>of cuBLAS on fp32 matrix multiply (98% at 2048³)</span></div><div><b>18×</b><span>faster attention than unfused cuBLAS + softmax</span></div><div><b>8</b><span>matmul versions, each tested and profiled</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot dark">
+        <p class="shot-title">Matrix multiply, version by version</p>
+        <ol class="ladder">
+          <li data-step="1"><code>v0</code>One thread per output</li>
+          <li data-step="2"><code>v1–2</code>Coalesced reads + shared-memory tiles</li>
+          <li data-step="3"><code>v3–4</code>Register tiles + float4 loads</li>
+          <li data-step="4"><code>v5–7</code>Tensor cores + double buffering</li>
+        </ol>
+        <div class="bars" style="--max:130">
+          <div class="row" data-step="3"><span>cuBLAS</span><div class="track"><i style="--v:100"></i></div><em>100%</em></div>
+          <div class="row hi" data-step="3"><span>Mine (fp32)</span><div class="track"><i style="--v:94"></i></div><em>94%</em></div>
+          <div class="row hi" data-step="4"><span>FlashAttention</span><div class="track"><i style="--v:124"></i></div><em>1.26×</em></div>
+        </div>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Naive</span>
+            </button>
+            <div class="step-body"><h3>One thread per output</h3><p>The obvious version: each thread computes one output number. Correct, but almost all of its time is spent <b>waiting on memory</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Memory access</span>
+            </button>
+            <div class="step-body"><h3>Read memory the way the GPU wants</h3><p>Neighbouring threads read neighbouring addresses, and tiles are staged in fast shared memory so each value is <b>fetched once and reused many times</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Register tiling</span>
+            </button>
+            <div class="step-body"><h3>Give every thread more work</h3><p>Each thread computes a small block of outputs in registers using 4-wide loads. Nsight Compute confirmed each fix. Result: <b>94% of cuBLAS</b>, and 98% at 2048³.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Tensor cores</span>
+            </button>
+            <div class="step-body"><h3>Use the special hardware and never wait</h3><p>Tensor-core math with double buffering overlaps loading and computing. Fused FlashAttention never writes the attention matrix to memory: <b>up to 18× faster</b> than unfused attention and 21–26% faster than PyTorch.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="tinyserve.html"><span>← Previous</span><b>tinyserve</b></a>
+    <a href="redis.html" class="next"><span>Next →</span><b>Redis, from scratch</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

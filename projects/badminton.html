@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI badminton tutor · Brinda Shyama Sundar</title>
+  <meta name="description" content="Upload a match video and get a coach&#x27;s feedback: player tracking, shot recognition and a map of the court you cover.">
+  <meta property="og:title" content="AI badminton tutor · Brinda Shyama Sundar">
+  <meta property="og:description" content="Upload a match video and get a coach&#x27;s feedback: player tracking, shot recognition and a map of the court you cover.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / AI badminton tutor</p>
+    <p class="eyebrow">11 · Computer vision</p>
+    <h1>AI badminton tutor</h1>
+    <p class="lede">Upload a match video and get a coach's feedback: player tracking, shot recognition and a map of the court you cover.</p>
+    <div class="head-row"><ul class="tags"><li>Python</li><li>OpenCV</li><li>CNN</li><li>Flask</li><li>React</li><li>Java</li></ul></div>
+  </section>
+
+  <section class="wrap results"><div><b>75%</b><span>accuracy identifying play style</span></div><div><b>65%</b><span>accuracy classifying individual shots</span></div><div><b>End to end</b><span>from raw video to heatmaps in the browser</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot light">
+        <p class="shot-title">From match video to feedback</p>
+        <ol class="ladder">
+          <li data-step="1"><code>track</code>Follow the player in every frame</li>
+          <li data-step="2"><code>shots</code>Classify each stroke with a CNN</li>
+          <li data-step="3"><code>style</code>Identify the player's style of play</li>
+        </ol>
+        <div class="heat" data-step="4" aria-label="Example court coverage heatmap"><i style="--a:0.15"></i><i style="--a:0.25"></i><i style="--a:0.35"></i><i style="--a:0.3"></i><i style="--a:0.3"></i><i style="--a:0.35"></i><i style="--a:0.25"></i><i style="--a:0.15"></i><i style="--a:0.2"></i><i style="--a:0.35"></i><i style="--a:0.55"></i><i style="--a:0.45"></i><i style="--a:0.45"></i><i style="--a:0.55"></i><i style="--a:0.35"></i><i style="--a:0.2"></i><i style="--a:0.25"></i><i style="--a:0.45"></i><i style="--a:0.7"></i><i style="--a:0.85"></i><i style="--a:0.85"></i><i style="--a:0.7"></i><i style="--a:0.45"></i><i style="--a:0.25"></i><i style="--a:0.2"></i><i style="--a:0.3"></i><i style="--a:0.45"></i><i style="--a:0.4"></i><i style="--a:0.4"></i><i style="--a:0.45"></i><i style="--a:0.3"></i><i style="--a:0.2"></i><i style="--a:0.55"></i><i style="--a:0.4"></i><i style="--a:0.3"></i><i style="--a:0.25"></i><i style="--a:0.25"></i><i style="--a:0.3"></i><i style="--a:0.4"></i><i style="--a:0.55"></i></div>
+        <p class="shot-foot" data-step="4">Court coverage heatmap <span class="muted">(illustration)</span></p>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Track</span>
+            </button>
+            <div class="step-body"><h3>Find the player in every frame</h3><p>OpenCV follows the player through the match video and records <b>where they stand, frame by frame</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Classify</span>
+            </button>
+            <div class="step-body"><h3>Recognise each shot</h3><p>A CNN labels every shot the player plays, at <b>65% accuracy</b> on individual shots.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Profile</span>
+            </button>
+            <div class="step-body"><h3>Understand how they play</h3><p>Shot patterns roll up into a play-style profile, identified with <b>75% accuracy</b>, the kind of read a coach makes from the sidelines.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Coach</span>
+            </button>
+            <div class="step-body"><h3>Show it, don't just say it</h3><p>A Flask API and React front end turn positions into <b>heatmaps of court coverage</b>, so players can see the gaps in their movement.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="shunya.html"><span>← Previous</span><b>Shunya OS</b></a>
+    <a href="trends.html" class="next"><span>Next →</span><b>Social media trend projection</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

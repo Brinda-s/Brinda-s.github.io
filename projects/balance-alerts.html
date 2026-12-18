@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predictive balance alerts · Brinda Shyama Sundar</title>
+  <meta name="description" content="A FastAPI service and React dashboard that forecast a customer&#x27;s balance a week ahead and warn them about unusual spending.">
+  <meta property="og:title" content="Predictive balance alerts · Brinda Shyama Sundar">
+  <meta property="og:description" content="A FastAPI service and React dashboard that forecast a customer&#x27;s balance a week ahead and warn them about unusual spending.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / Predictive balance alerts</p>
+    <p class="eyebrow">09 · Full stack · ML</p>
+    <h1>Predictive balance alerts</h1>
+    <p class="lede">A FastAPI service and React dashboard that forecast a customer's balance a week ahead and warn them about unusual spending.</p>
+    <div class="head-row"><ul class="tags"><li>FastAPI</li><li>React</li><li>TypeScript</li><li>scikit-learn</li><li>SQLite</li></ul><a class="btn primary" href="https://github.com/Brinda-s/chase-predictive-alerts">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>&lt;100 ms</b><span>per prediction through the API</span></div><div><b>99.7%</b><span>forecast accuracy (R² 0.997)</span></div><div><b>210K</b><span>transactions across 1,000 customers</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot term">
+        <div class="term-bar"><span>alerts for one customer</span></div>
+        <pre><span data-step="1"><b>$</b> POST /upload-transactions/
+<span class="out">210,000 transactions · 1,000 customers</span>
+</span><span data-step="2"><b>$</b> forecast --days 7
+<span class="out">R² 0.997 · MAE $1,444</span>
+</span><span data-step="3"><b>!</b> Unusual water bill    $13,055  <span class="out">anomaly</span>
+<b>!</b> Large seasonal expense  $10,809
+<b>!</b> High electricity bill  $14,475
+</span><span data-step="4"><span class="out">Generated 5 alerts · &lt;100 ms</span>
+</span></pre>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Data</span>
+            </button>
+            <div class="step-body"><h3>Three years of realistic history</h3><p>Generated <b>210K transactions for 1,000 customers</b> over 3+ years, including bills and seasonal spending, and loaded them through a bulk-upload API.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Forecast</span>
+            </button>
+            <div class="step-body"><h3>Know the balance a week ahead</h3><p>A Random Forest model predicts each customer's <b>7-day balance</b>: R² of <b>0.997</b>, mean error $1,444.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Detect</span>
+            </button>
+            <div class="step-body"><h3>Flag spending that doesn't fit</h3><p>An Isolation Forest learns each customer's normal pattern and flags outliers, such as an unusually large water bill, at a <b>10.1% flag rate</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Serve</span>
+            </button>
+            <div class="step-body"><h3>A fast API and a real dashboard</h3><p>A FastAPI + SQLite backend serves predictions in <b>under 100 ms</b>, and a React + TypeScript dashboard turns them into plain-language alerts.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="agents.html"><span>← Previous</span><b>Multi-agent LLM evaluation</b></a>
+    <a href="shunya.html" class="next"><span>Next →</span><b>Shunya OS</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

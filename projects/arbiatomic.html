@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArbiAtomic &amp; ReRouter · Brinda Shyama Sundar</title>
+  <meta name="description" content="Smart contracts that capture price gaps between crypto exchanges in one all-or-nothing transaction, and route any swap along the cheapest path.">
+  <meta property="og:title" content="ArbiAtomic &amp; ReRouter · Brinda Shyama Sundar">
+  <meta property="og:description" content="Smart contracts that capture price gaps between crypto exchanges in one all-or-nothing transaction, and route any swap along the cheapest path.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / ArbiAtomic &amp; ReRouter</p>
+    <p class="eyebrow">13 · Blockchain</p>
+    <h1>ArbiAtomic &amp; ReRouter</h1>
+    <p class="lede">Smart contracts that capture price gaps between crypto exchanges in one all-or-nothing transaction, and route any swap along the cheapest path.</p>
+    <div class="head-row"><ul class="tags"><li>Solidity</li><li>Ethereum</li><li>Graph algorithms</li><li>Flash loans</li></ul></div>
+  </section>
+
+  <section class="wrap results"><div><b>60%</b><span>less gas per execution</span></div><div><b>1</b><span>atomic transaction: profit or full revert</span></div><div><b>$0</b><span>upfront capital, via flash loans</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot dark">
+        <p class="shot-title">One transaction, all or nothing</p>
+        <ol class="ladder">
+          <li data-step="1"><code>spot</code>Same token, two prices on two pools</li>
+          <li data-step="2"><code>borrow</code>Flash-loan the funds</li>
+          <li data-step="2"><code>trade</code>Buy low on pool A, sell high on pool B</li>
+          <li data-step="3"><code>settle</code>Repay; revert everything if no profit</li>
+          <li data-step="4"><code>route</code>ReRouter: cheapest multi-hop path</li>
+        </ol>
+        <div class="bars" style="--max:100" data-step="4">
+          <div class="row"><span>Gas before</span><div class="track"><i style="--v:100"></i></div><em>100%</em></div>
+          <div class="row hi"><span>Gas after</span><div class="track"><i style="--v:40"></i></div><em>40%</em></div>
+        </div>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Spot</span>
+            </button>
+            <div class="step-body"><h3>Find the price gap</h3><p>The same token often trades at slightly different prices on different automated market makers (AMMs). That gap is the <b>arbitrage opportunity</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Execute</span>
+            </button>
+            <div class="step-body"><h3>Borrow, buy, sell in one go</h3><p>ArbiAtomic takes a <b>flash loan</b>, buys on the cheaper pool and sells on the pricier one, all inside a <b>single transaction</b>, with no capital of its own.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Protect</span>
+            </button>
+            <div class="step-body"><h3>Never lose money on a trade</h3><p>If the trade wouldn't be profitable after repaying the loan, the whole transaction <b>reverts</b>, as if it never happened. Zero execution risk.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Optimise</span>
+            </button>
+            <div class="step-body"><h3>Cheaper gas, smarter routes</h3><p>Packed storage and fewer external calls cut <b>gas by 60%</b>. ReRouter models pools as a <b>weighted graph</b> and finds multi-hop or split paths for the best swap price.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="trends.html"><span>← Previous</span><b>Social media trend projection</b></a>
+    <a href="tinyserve.html" class="next"><span>Next →</span><b>tinyserve</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

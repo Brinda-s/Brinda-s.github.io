@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social media trend projection · Brinda Shyama Sundar</title>
+  <meta name="description" content="An analytics platform that predicts which posts will trend, trained on more than a million Reddit posts.">
+  <meta property="og:title" content="Social media trend projection · Brinda Shyama Sundar">
+  <meta property="og:description" content="An analytics platform that predicts which posts will trend, trained on more than a million Reddit posts.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / Social media trend projection</p>
+    <p class="eyebrow">12 · Machine learning</p>
+    <h1>Social media trend projection</h1>
+    <p class="lede">An analytics platform that predicts which posts will trend, trained on more than a million Reddit posts.</p>
+    <div class="head-row"><ul class="tags"><li>Python</li><li>Flask</li><li>REST APIs</li><li>MySQL</li><li>BERT</li><li>XGBoost</li></ul></div>
+  </section>
+
+  <section class="wrap results"><div><b>1M+</b><span>Reddit posts collected and processed</span></div><div><b>0.81</b><span>F1 score from the best model</span></div><div><b>4</b><span>model families compared</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot light">
+        <p class="shot-title">What makes a post trend? <span>1M+ Reddit posts</span></p>
+        <ol class="ladder">
+          <li data-step="2"><code>words</code>Linguistic features from the text</li>
+          <li data-step="2"><code>time</code>When it was posted</li>
+          <li data-step="2"><code>early</code>Engagement in the first hours</li>
+        </ol>
+        <ul class="tags model-tags" data-step="3"><li>CNN</li><li>LSTM</li><li>XGBoost</li><li>BERT</li></ul>
+        <p class="shot-foot" data-step="4">Best model: <b>F1 0.81</b> · served through a Flask REST API</p>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Collect</span>
+            </button>
+            <div class="step-body"><h3>A million posts, cleaned</h3><p>Pulled <b>over 1 million Reddit posts</b> into MySQL and cleaned them into a dataset the models could learn from.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Features</span>
+            </button>
+            <div class="step-body"><h3>Turn posts into signals</h3><p>Extracted three kinds of signal: <b>what the post says</b>, <b>when it was posted</b>, and <b>how fast it picked up engagement</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Models</span>
+            </button>
+            <div class="step-body"><h3>Compare, don't guess</h3><p>Trained and compared four model families, <b>CNN, LSTM, XGBoost and BERT</b>, on the same data and split.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Serve</span>
+            </button>
+            <div class="step-body"><h3>Predictions behind an API</h3><p>The best model reached an <b>F1 score of 0.81</b> and is served through Flask REST APIs that power the analytics platform.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="badminton.html"><span>← Previous</span><b>AI badminton tutor</b></a>
+    <a href="arbiatomic.html" class="next"><span>Next →</span><b>ArbiAtomic &amp; ReRouter</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

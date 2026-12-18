@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafka, from scratch · Brinda Shyama Sundar</title>
+  <meta name="description" content="A Kafka-compatible message broker in Java that speaks Kafka&#x27;s binary wire protocol.">
+  <meta property="og:title" content="Kafka, from scratch · Brinda Shyama Sundar">
+  <meta property="og:description" content="A Kafka-compatible message broker in Java that speaks Kafka&#x27;s binary wire protocol.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / Kafka, from scratch</p>
+    <p class="eyebrow">05 · Messaging</p>
+    <h1>Kafka, from scratch</h1>
+    <p class="lede">A Kafka-compatible message broker in Java that speaks Kafka's binary wire protocol.</p>
+    <div class="head-row"><ul class="tags"><li>Java</li><li>TCP sockets</li><li>Binary protocols</li></ul><a class="btn primary" href="https://github.com/Brinda-s/kafka-build">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>3k+</b><span>messages per second</span></div><div><b>50</b><span>concurrent producers</span></div><div><b>3</b><span>core APIs: Produce, Fetch, Metadata</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot light">
+        <p class="shot-title">Topic <code>events</code> <span>each partition is an append-only log</span></p>
+        <div class="log">
+          <div><span>P0</span><i></i><i></i><i></i><i data-step="2"></i><i data-step="3"></i><i data-step="3"></i><i data-step="4"></i><i class="new" data-step="4"></i></div>
+          <div><span>P1</span><i></i><i></i><i data-step="2"></i><i data-step="3"></i><i data-step="4"></i><i class="new" data-step="4"></i></div>
+          <div><span>P2</span><i></i><i></i><i></i><i></i><i data-step="3"></i><i data-step="4"></i><i data-step="4"></i><i class="new" data-step="4"></i></div>
+        </div>
+        <p class="shot-foot">offset 0 → n · consumers read from any offset</p>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">The log</span>
+            </button>
+            <div class="step-body"><h3>A log, not a queue</h3><p>Each partition is an <b>append-only log</b>. Consumers track their own offsets, so many can read the same data at their own pace.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Protocol</span>
+            </button>
+            <div class="step-body"><h3>Decode Kafka's binary format</h3><p>Parses each request's API key, version and correlation ID, and <b>negotiates supported versions</b> so real Kafka clients can connect.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Produce & Fetch</span>
+            </button>
+            <div class="step-body"><h3>Write batches, read from anywhere</h3><p>Producers append record batches, consumers fetch from any offset, and Metadata tells clients which topics and partitions exist.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Under load</span>
+            </button>
+            <div class="step-body"><h3>Keep messages flowing</h3><p>Persistent TCP connections keep <b>50 producers streaming at 3k+ messages/sec</b>.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="pipeline.html"><span>← Previous</span><b>Cloud delivery pipeline</b></a>
+    <a href="shell.html" class="next"><span>Next →</span><b>A Unix shell</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

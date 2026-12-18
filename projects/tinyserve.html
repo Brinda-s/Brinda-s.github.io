@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tinyserve · Brinda Shyama Sundar</title>
+  <meta name="description" content="A small LLM inference engine, built from scratch to learn how production serving systems like vLLM work.">
+  <meta property="og:title" content="tinyserve · Brinda Shyama Sundar">
+  <meta property="og:description" content="A small LLM inference engine, built from scratch to learn how production serving systems like vLLM work.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / tinyserve</p>
+    <p class="eyebrow">01 · LLM inference</p>
+    <h1>tinyserve</h1>
+    <p class="lede">A small LLM inference engine, built from scratch to learn how production serving systems like vLLM work.</p>
+    <div class="head-row"><ul class="tags"><li>Python</li><li>PyTorch</li><li>CUDA</li></ul><a class="btn primary" href="https://github.com/Brinda-s/tinyserve">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>17×</b><span>throughput vs. one-at-a-time serving</span></div><div><b>0.97 s</b><span>median time to first token, down from 132 s</span></div><div><b>98%</b><span>of KV-cache memory in use, up from ~50%</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot light">
+        <p class="shot-title">Throughput <span>tokens / sec · 64 requests · same memory · Tesla T4</span></p>
+        <div class="bars" style="--max:593">
+          <div class="row" data-step="1"><span>One at a time</span><div class="track"><i style="--v:34"></i></div><em>34</em></div>
+          <div class="row" data-step="2"><span>Static batching</span><div class="track"><i style="--v:342"></i></div><em>342</em></div>
+          <div class="row" data-step="3"><span>Continuous</span><div class="track"><i style="--v:506"></i></div><em>506</em></div>
+          <div class="row hi" data-step="4"><span>Paged KV cache</span><div class="track"><i style="--v:593"></i></div><em>593</em></div>
+        </div>
+        <p class="shot-foot" data-step="4">Median time to first token <b>132 s → 0.97 s</b></p>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Baseline</span>
+            </button>
+            <div class="step-body"><h3>One request at a time</h3><p>Qwen2.5-0.5B written from scratch in plain PyTorch and verified token-for-token against Hugging Face. Served one request at a time, the GPU sits mostly idle: <b>34 tokens/sec</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Static batching</span>
+            </button>
+            <div class="step-body"><h3>Run many requests together</h3><p>An extra request in a batch costs the GPU almost nothing, so throughput jumps <b>10×</b>. The catch: every batch waits for its longest answer.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Continuous batching</span>
+            </button>
+            <div class="step-body"><h3>Let requests join and leave every step</h3><p>Finished requests leave and waiting ones join on the very next step, so the GPU never idles behind the slowest answer: <b>506 tokens/sec</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Paged KV cache</span>
+            </button>
+            <div class="step-body"><h3>Allocate memory in pages, like an OS</h3><p>Memory is handed out in 16-token blocks instead of reserved up front, so <b>54 requests fit where 21 did</b>. Result: <b>593 tokens/sec, 17× the baseline</b>, with identical outputs.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="arbiatomic.html"><span>← Previous</span><b>ArbiAtomic &amp; ReRouter</b></a>
+    <a href="gpu-kernels.html" class="next"><span>Next →</span><b>gpu-kernels</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

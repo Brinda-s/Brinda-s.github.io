@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Brinda Shyama Sundar</title>
+  <meta name="description" content="About Brinda Shyama Sundar, software engineer in Seattle.">
+  <meta property="og:title" content="About · Brinda Shyama Sundar">
+  <meta property="og:description" content="About Brinda Shyama Sundar, software engineer in Seattle.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="experience.html">Experience</a><a href="about.html" class="on" aria-current="page">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1>From robot arms to LLM serving.</h1>
+    <p class="tagline">Same instinct, bigger systems: find where the time goes, and make it reliable.</p>
+  </section>
+  <section class="wrap about-grid">
+    <div class="about-text">
+      <p>I started in electrical engineering, writing firmware and kinematics for six-axis robot arms. There, a slow garbage collector doesn't show up in a dashboard. It shows up as an arm that jolts. That's where I learned to care about latency, and that software controlling the real world has to be right, not "mostly right."</p>
+      <figure class="arm-demo" data-arm>
+        <div class="arm-top">
+          <span class="arm-title">Same arm, same path</span>
+          <button type="button" class="arm-toggle" aria-pressed="true">GC pauses: <b>ON</b></button>
+        </div>
+        <svg viewBox="0 0 360 200" role="img" aria-label="Animated robot arm. With garbage-collection pauses on, it freezes and then jumps; with them off, it moves smoothly.">
+          <polyline class="arm-trail" points=""/>
+          <line class="arm-floor" x1="30" y1="186" x2="330" y2="186"/>
+          <rect class="arm-base" x="160" y="174" width="40" height="12" rx="3"/>
+          <line class="arm-l1" x1="180" y1="174" x2="180" y2="100"/>
+          <line class="arm-l2" x1="180" y1="100" x2="230" y2="60"/>
+          <circle class="arm-j" cx="180" cy="174" r="7"/>
+          <circle class="arm-j arm-j1" cx="180" cy="100" r="6"/>
+          <circle class="arm-tip" cx="230" cy="60" r="5"/>
+        </svg>
+        <figcaption><span class="arm-status">Running</span><span class="arm-note">Illustration: pauses are exaggerated so you can see them.</span></figcaption>
+      </figure>
+      <p>My master's at Syracuse pulled me into backend, cloud and machine learning. Today I work where they meet: serving large language models across varied hardware, and making them fast and dependable.</p>
+      <p>Outside work, I build things from scratch, like a Redis-compatible database, a Kafka-compatible broker, a Unix shell and CUDA kernels, because rebuilding something is the fastest way I know to understand it. That habit shows up in my day job: when something is slow or flaky, I don't guess. I measure, find the bottleneck and fix the cause.</p>
+
+      <h2 class="mini-h">What I bring to a team</h2>
+      <div class="bring-cards"><div class="bring-card"><h3>I make things fast, and prove it.</h3><p>Under 1 ms p99 at 1M concurrent users. 85% faster inference. CUDA kernels at 94% of cuBLAS. I benchmark before and after, so the improvement is real.</p></div><div class="bring-card"><h3>I build systems people can trust.</h3><p>Zero safety incidents across 10,000+ robot cycles. Deployment pipelines with approval gates, automatic rollback and audit trails.</p></div><div class="bring-card"><h3>I work across the whole stack.</h3><p>From microcontrollers and C++ to Java services, cloud infrastructure, LLM agents and GPU kernels. I'm comfortable wherever the problem actually is.</p></div><div class="bring-card"><h3>I build for the people using it.</h3><p>I built a teach-pendant programming interface for robot operators, and their path-planning time dropped 40%.</p></div></div>
+
+      <h2 class="mini-h">What I'm looking for</h2>
+      <p class="looking">Software, AI/ML or infrastructure roles where performance and reliability matter. Based in Seattle, open to hybrid or relocation.</p>
+
+      <div class="actions"><a class="btn primary" href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a class="btn" href="https://github.com/Brinda-s">GitHub</a></div>
+    </div>
+    <div>
+      <h2 class="mini-h">Recognition</h2>
+      <ul class="awards"><li>Best Paper Award, IOP-ICISPES 2023: IoT-based power monitoring</li><li>Secured sponsorships for the SAE Aero Design team</li><li>Guardians of Dreams: college admissions support for 28 students</li></ul>
+      <h2 class="mini-h">Skills</h2>
+      <dl class="facts"><div><dt>Backend &amp; distributed systems</dt><dd>Java Spring, FastAPI, Flask, Node.js, REST APIs (JSON), Microservices, API Gateways, Kafka, Redis, PostgreSQL, MySQL, React, Multithreading, Concurrency, Performance Optimization</dd></div><div><dt>AI / ML</dt><dd>PyTorch, TensorFlow, scikit-learn, LLMs, LLM Serving, Vision-Language Models, LoRA Fine-Tuning, NLP, Multi-Agent Orchestration, LLM Evals, CUDA, PySpark</dd></div><div><dt>Languages</dt><dd>Python, Java, C++, TypeScript, JavaScript, SQL</dd></div><div><dt>Cloud &amp; DevOps</dt><dd>AWS (EC2, S3, Lambda, IAM), Azure, Docker, CI/CD, GitHub Actions, Git, Linux, ETL Pipelines, Testing</dd></div></dl>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="script.js?v=063e77db" defer></script>
+</body>
+</html>

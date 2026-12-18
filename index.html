@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brinda Shyama Sundar · Software Engineer</title>
+  <meta name="description" content="Brinda Shyama Sundar, software engineer in Seattle working on LLM inference, GPU kernels and backend systems.">
+  <meta property="og:title" content="Brinda Shyama Sundar · Software Engineer">
+  <meta property="og:description" content="Brinda Shyama Sundar, software engineer in Seattle working on LLM inference, GPU kernels and backend systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="index.html" class="on" aria-current="page">Home</a><a href="work.html">Work</a><a href="experience.html">Experience</a><a href="about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow-line"><b>Software Engineer</b> at Holiday Channel · Seattle</p>
+      <h1>Hi, I'm Brinda.<br><span>I build fast, reliable systems.</span></h1>
+      <p class="lede">Software engineer building scalable backend and distributed systems: APIs that serve a million users in under a millisecond, zero-downtime cloud deployments, and LLM serving that runs 17× faster. I learn systems by rebuilding them from scratch: Redis, Kafka, even a Unix shell.</p>
+      <div class="actions">
+        <a class="btn primary" href="work.html">See my work</a>
+        <a class="btn" href="experience.html">Experience</a>
+      </div>
+      <p class="hero-links"><a href="https://github.com/Brinda-s">GitHub ↗</a><a href="https://linkedin.com/in/brinda-ms">LinkedIn ↗</a></p>
+      <p class="status"><span class="dot"></span>Open to Software / AI Engineering roles · Seattle, hybrid or relocation</p>
+    </div>
+    <div class="photo">
+      <img src="img/me.jpg" alt="Portrait of Brinda Shyama Sundar" width="640" height="800" onerror="this.parentNode.classList.add('empty');this.remove()">
+      <span class="initials" aria-hidden="true">BS</span>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Highlights">
+    <dl class="impact">
+      <div><dt>1M</dt><dd>concurrent users on my REST API<small>Syracuse University · Azure</small></dd></div>
+      <div><dt>&lt;1 ms</dt><dd>p99 latency at that load<small>Flask · Container Apps</small></dd></div>
+      <div><dt>75%</dt><dd>lower cloud storage cost<small>Hot / cool / archive tiering</small></dd></div>
+      <div><dt>17×</dt><dd>higher LLM serving throughput<small>tinyserve · PyTorch</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap block">
+    <div class="block-head">
+      <h2>Featured projects</h2>
+      <a class="link" href="work.html">All projects →</a>
+    </div>
+    <div class="projs">
+      <a class="proj" data-group="backend" href="projects/redis.html">
+        <span class="proj-no">03</span>
+        <div class="proj-main">
+          <p class="proj-cat">Databases<span class="badge">Open source</span></p>
+          <h3>Redis, from scratch</h3>
+          <p>A Redis-compatible in-memory database in Java, built with nothing but the JDK and raw TCP sockets.</p>
+          <ul class="tags"><li>Java</li><li>TCP sockets</li><li>Multithreading</li></ul>
+        </div>
+        <div class="proj-metric"><b>8k+</b><span>requests per second</span></div>
+        <span class="proj-go" aria-hidden="true">→</span>
+      </a>
+      <a class="proj" data-group="backend" href="projects/kafka.html">
+        <span class="proj-no">05</span>
+        <div class="proj-main">
+          <p class="proj-cat">Messaging<span class="badge">Open source</span></p>
+          <h3>Kafka, from scratch</h3>
+          <p>A Kafka-compatible message broker in Java that speaks Kafka's binary wire protocol.</p>
+          <ul class="tags"><li>Java</li><li>TCP sockets</li><li>Binary protocols</li></ul>
+        </div>
+        <div class="proj-metric"><b>3k+</b><span>messages per second</span></div>
+        <span class="proj-go" aria-hidden="true">→</span>
+      </a>
+      <a class="proj" data-group="ai" href="projects/tinyserve.html">
+        <span class="proj-no">01</span>
+        <div class="proj-main">
+          <p class="proj-cat">LLM inference<span class="badge">Open source</span></p>
+          <h3>tinyserve</h3>
+          <p>A small LLM inference engine, built from scratch to learn how production serving systems like vLLM work.</p>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>CUDA</li></ul>
+        </div>
+        <div class="proj-metric"><b>17×</b><span>throughput vs. one-at-a-time serving</span></div>
+        <span class="proj-go" aria-hidden="true">→</span>
+      </a>
+      <a class="proj" data-group="ai" href="projects/agents.html">
+        <span class="proj-no">08</span>
+        <div class="proj-main">
+          <p class="proj-cat">LLM agents<span class="badge">Open source</span></p>
+          <h3>Multi-agent LLM evaluation</h3>
+          <p>A team of four agents around an LLM that execute, verify, diagnose and repair its reasoning, instead of blindly retrying.</p>
+          <ul class="tags"><li>Python</li><li>Semantic Kernel</li><li>Gemini 2.5 Flash</li><li>React</li></ul>
+        </div>
+        <div class="proj-metric"><b>99.5%</b><span>of tasks completed successfully</span></div>
+        <span class="proj-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap cta-band">
+    <div>
+      <h2>Let's build something fast.</h2>
+      <p>Open to Software and AI Engineering roles. Based in Seattle, open to hybrid or relocation.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://linkedin.com/in/brinda-ms">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/Brinda-s">GitHub</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="script.js?v=063e77db" defer></script>
+</body>
+</html>

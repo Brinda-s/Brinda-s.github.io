@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redis, from scratch · Brinda Shyama Sundar</title>
+  <meta name="description" content="A Redis-compatible in-memory database in Java, built with nothing but the JDK and raw TCP sockets.">
+  <meta property="og:title" content="Redis, from scratch · Brinda Shyama Sundar">
+  <meta property="og:description" content="A Redis-compatible in-memory database in Java, built with nothing but the JDK and raw TCP sockets.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / Redis, from scratch</p>
+    <p class="eyebrow">03 · Databases</p>
+    <h1>Redis, from scratch</h1>
+    <p class="lede">A Redis-compatible in-memory database in Java, built with nothing but the JDK and raw TCP sockets.</p>
+    <div class="head-row"><ul class="tags"><li>Java</li><li>TCP sockets</li><li>Multithreading</li></ul><a class="btn primary" href="https://github.com/Brinda-s/redis-server">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>8k+</b><span>requests per second</span></div><div><b>100</b><span>concurrent clients</span></div><div><b>RESP</b><span>wire protocol: works with the real redis-cli</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot term">
+        <div class="term-bar"><span>redis-cli → my server :6379</span></div>
+        <pre><span data-step="1"><b>$</b> redis-cli PING
+<span class="out">PONG</span>
+</span><span data-step="2"><b>$</b> redis-cli ZADD langs 1 java 2 cuda
+<span class="out">(integer) 2</span>
+<b>$</b> redis-cli ZRANGE langs 0 -1
+<span class="out">1) "java"  2) "cuda"</span>
+</span><span data-step="3"><b>&gt;</b> MULTI
+<b>&gt;</b> INCR visits
+<span class="out">QUEUED</span>
+<b>&gt;</b> EXEC
+<span class="out">1) (integer) 1</span>
+</span><span data-step="4"><b>$</b> redis-cli INFO replication
+<span class="out">role:master  connected_slaves:1</span>
+</span></pre>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Protocol</span>
+            </button>
+            <div class="step-body"><h3>Speak Redis's wire format</h3><p>Parses RESP straight off TCP sockets and replies in kind, so the <b>official redis-cli connects unmodified</b>.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Data types</span>
+            </button>
+            <div class="step-body"><h3>Every core Redis structure</h3><p>Strings, lists, streams, sorted sets and geospatial commands, including <b>blocking reads</b> on lists and streams.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Transactions</span>
+            </button>
+            <div class="step-body"><h3>Run commands as one unit</h3><p><code>MULTI</code>/<code>EXEC</code> batch commands, <code>WATCH</code> aborts if a key changed underneath, and clients can <b>pub/sub</b> on channels.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Durability</span>
+            </button>
+            <div class="step-body"><h3>Survive restarts, stay in sync</h3><p>Every write goes to an <b>append-only file</b> replayed on startup, and a master streams writes to <b>replicas</b>. Sustains <b>8k+ requests/sec</b> under 100 clients.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="wrap block try" data-redis>
+    <div class="block-head"><h2>Try it</h2><p class="hint">Runs in your browser</p></div>
+    <div class="cli">
+      <div class="term-bar"><span>redis-cli · browser demo</span></div>
+      <div class="cli-out" aria-live="polite"></div>
+      <form class="cli-in"><label for="cli-cmd">127.0.0.1:6379&gt;</label><input id="cli-cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command, e.g. PING"></form>
+    </div>
+    <div class="cli-try"><span>Try:</span><button type="button">PING</button><button type="button">SET name Brinda</button><button type="button">GET name</button><button type="button">INCR visits</button><button type="button">RPUSH queue a b c</button><button type="button">LRANGE queue 0 -1</button><button type="button">ZADD langs 1 java 2 cuda</button><button type="button">ZRANGE langs 0 -1 WITHSCORES</button><button type="button">HELP</button></div>
+    <p class="cli-note">This is a small JavaScript version of a few commands so you can try it here. The real server is written in Java, speaks the Redis wire protocol and works with the official redis-cli. <a href="https://github.com/Brinda-s/redis-server">See the code ↗</a></p>
+  </section>
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="gpu-kernels.html"><span>← Previous</span><b>gpu-kernels</b></a>
+    <a href="pipeline.html" class="next"><span>Next →</span><b>Cloud delivery pipeline</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

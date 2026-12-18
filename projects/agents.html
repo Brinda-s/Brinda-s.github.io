@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-agent LLM evaluation · Brinda Shyama Sundar</title>
+  <meta name="description" content="A team of four agents around an LLM that execute, verify, diagnose and repair its reasoning, instead of blindly retrying.">
+  <meta property="og:title" content="Multi-agent LLM evaluation · Brinda Shyama Sundar">
+  <meta property="og:description" content="A team of four agents around an LLM that execute, verify, diagnose and repair its reasoning, instead of blindly retrying.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / Multi-agent LLM evaluation</p>
+    <p class="eyebrow">08 · LLM agents</p>
+    <h1>Multi-agent LLM evaluation</h1>
+    <p class="lede">A team of four agents around an LLM that execute, verify, diagnose and repair its reasoning, instead of blindly retrying.</p>
+    <div class="head-row"><ul class="tags"><li>Python</li><li>Semantic Kernel</li><li>Gemini 2.5 Flash</li><li>React</li></ul><a class="btn primary" href="https://github.com/Brinda-s/agentic-ai">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>99.5%</b><span>of tasks completed successfully</span></div><div><b>+5.6%</b><span>GSM8K accuracy over a standard retry baseline</span></div><div><b>3</b><span>benchmarks: GSM8K, BoolQ, ARC-Challenge</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot light">
+        <p class="shot-title">One task, four agents <span>orchestrated with Semantic Kernel · Gemini 2.5 Flash</span></p>
+        <ol class="ladder">
+          <li data-step="1"><code>exec</code>Answers the question and shows its reasoning</li>
+          <li data-step="2"><code>verify</code>Independently checks the answer</li>
+          <li data-step="3"><code>classify</code>Names the kind of failure</li>
+          <li data-step="4"><code>recover</code>Retries with a fix aimed at that failure</li>
+        </ol>
+        <p class="shot-foot" data-step="4"><b>99.5%</b> tasks completed · <b>+5.6%</b> on GSM8K vs. plain retries</p>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Execute</span>
+            </button>
+            <div class="step-body"><h3>Answer, with the working shown</h3><p>An executor agent solves the task (math word problems, yes/no reading questions, science reasoning) and returns its <b>full reasoning</b>, not just a final answer.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Verify</span>
+            </button>
+            <div class="step-body"><h3>A second opinion on every answer</h3><p>A separate verifier agent re-checks the reasoning and the result. Wrong answers are <b>caught before they count</b>, instead of being accepted at face value.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Classify</span>
+            </button>
+            <div class="step-body"><h3>Diagnose, don't just retry</h3><p>When the verifier rejects an answer, a classifier agent labels <b>what kind of mistake</b> it was, so the next attempt knows what to fix.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Recover</span>
+            </button>
+            <div class="step-body"><h3>Targeted retries that work</h3><p>A recovery agent retries with guidance aimed at that failure. Across GSM8K, BoolQ and ARC-Challenge: <b>99.5% task success</b> and <b>+5.6% GSM8K accuracy</b> over a standard retry baseline.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="job-pipeline.html"><span>← Previous</span><b>Resilient job data pipeline</b></a>
+    <a href="balance-alerts.html" class="next"><span>Next →</span><b>Predictive balance alerts</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>

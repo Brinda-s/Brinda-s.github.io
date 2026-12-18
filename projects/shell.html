@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Unix shell · Brinda Shyama Sundar</title>
+  <meta name="description" content="A POSIX-style shell in Java: parsing, pipelines, redirection and background jobs, with no shell libraries.">
+  <meta property="og:title" content="A Unix shell · Brinda Shyama Sundar">
+  <meta property="og:description" content="A POSIX-style shell in Java: parsing, pipelines, redirection and background jobs, with no shell libraries.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brinda Shyama Sundar">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=063e77db">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Brinda Shyama Sundar</a>
+    <nav>
+      <a href="../index.html">Home</a><a href="../work.html" class="on" aria-current="page">Work</a><a href="../experience.html">Experience</a><a href="../about.html">About</a>
+      <a class="nav-cta" href="https://linkedin.com/in/brinda-ms">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+  <section class="wrap page-head project-head">
+    <p class="crumbs"><a href="../work.html">Work</a> / A Unix shell</p>
+    <p class="eyebrow">06 · Operating systems</p>
+    <h1>A Unix shell</h1>
+    <p class="lede">A POSIX-style shell in Java: parsing, pipelines, redirection and background jobs, with no shell libraries.</p>
+    <div class="head-row"><ul class="tags"><li>Java</li><li>ExecutorService</li><li>Maven</li></ul><a class="btn primary" href="https://github.com/Brinda-s/posix-shell">View code on GitHub ↗</a></div>
+  </section>
+
+  <section class="wrap results"><div><b>18</b><span>builtin commands</span></div><div><b>Unbounded</b><span>pipeline length</span></div><div><b>100+</b><span>concurrent background jobs</span></div></section>
+
+  <section class="wrap block walkthrough" data-walkthrough>
+    <div class="block-head">
+      <h2>How it works</h2>
+      <p class="hint">Step <span data-current>1</span> of 4</p>
+    </div>
+    <div class="walk">
+      <div class="walk-pic">
+      <div class="shot term">
+        <div class="term-bar"><span>posix-shell</span></div>
+        <pre><span data-step="1"><b>$</b> echo "hello  world" 'and $HOME'
+<span class="out">hello  world and $HOME</span>
+</span><span data-step="2"><b>$</b> cat access.log | grep 500 | sort | wc -l
+<span class="out">42</span>
+</span><span data-step="3"><b>$</b> ls missing 2&gt; errors.txt
+<b>$</b> export NAME=brinda &amp;&amp; echo $NAME
+<span class="out">brinda</span>
+</span><span data-step="4"><b>$</b> ./train.sh &amp;
+<span class="out">[1] 4021</span>
+<b>$</b> jobs
+<span class="out">[1]+ Running   ./train.sh</span>
+</span></pre>
+      </div></div>
+      <div class="walk-steps">
+        <ol class="step-list">
+          <li>
+            <button type="button" class="step-btn" aria-expanded="true">
+              <span class="step-no">1</span><span class="step-label">Parsing</span>
+            </button>
+            <div class="step-body"><h3>Turn a line into a command</h3><p>A tokenizer applies the <b>quoting and escaping rules</b> that make <code>'$HOME'</code> and <code>"$HOME"</code> mean different things, then a parser validates the syntax.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">2</span><span class="step-label">Pipelines</span>
+            </button>
+            <div class="step-body"><h3>Connect programs end to end</h3><p>Chains <b>any number of commands</b> with <code>|</code>, wiring each one's output into the next one's input.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">3</span><span class="step-label">Redirection</span>
+            </button>
+            <div class="step-body"><h3>Send output where you want</h3><p><code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code> and <code>2&gt;</code> redirect output and errors, and <code>$VAR</code> expands environment variables.</p></div>
+          </li>
+          <li>
+            <button type="button" class="step-btn" aria-expanded="false">
+              <span class="step-no">4</span><span class="step-label">Background jobs</span>
+            </button>
+            <div class="step-body"><h3>Keep working while things run</h3><p>A trailing <code>&amp;</code> hands the job to a thread pool: <b>100+ jobs at once</b>, tracked with <code>jobs</code>.</p></div>
+          </li>
+        </ol>
+        <div class="walk-nav">
+          <button type="button" class="btn" data-prev>← Back</button>
+          <button type="button" class="btn primary" data-next>Next step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href="kafka.html"><span>← Previous</span><b>Kafka, from scratch</b></a>
+    <a href="job-pipeline.html" class="next"><span>Next →</span><b>Resilient job data pipeline</b></a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© <span id="y">2026</span> Brinda Shyama Sundar</p>
+  <p class="foot-links"><a href="https://linkedin.com/in/brinda-ms">LinkedIn</a><a href="https://github.com/Brinda-s">GitHub</a></p>
+</footer>
+<script src="../script.js?v=063e77db" defer></script>
+</body>
+</html>
